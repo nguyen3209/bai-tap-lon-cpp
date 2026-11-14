@@ -16,136 +16,113 @@ Nếu có thể tổ chức chương trình thông qua menu thì sẽ là một 
 using namespace std;
 
 struct BaiHat {
-    char maBH[20];
-    char tenBH[50];
-    char caSi[50];
-    char theLoai[30];
-    int thoiLuong; // giay
+    string maBH;
+    string tenBH;
+    string caSi;
+    string theLoai;
+    int thoiLuong;
     int luotNghe;
 };
 
-void nhapDS(vector<BaiHat> &ds) {
-    int n;
+void nhapDanhSachBaiHat (BaiHat ds[], int &n) {
     cout << "Nhap so luong bai hat: "; cin >> n;
     cin.ignore();
     for (int i = 0; i < n; i++) {
-        BaiHat b;
-        cout << "Bai hat " << i + 1 << ":" << endl;
-        cout << " Ma BH: "; cin.getline(b.maBH, 20);
-        cout << " Ten BH: "; cin.getline(b.tenBH, 50);
-        cout << " Ca si: "; cin.getline(b.caSi, 50);
-        cout << " The loai: "; cin.getline(b.theLoai, 30);
-        cout << " Thoi luong (s): "; cin >> b.thoiLuong;
-        cout << " Luot nghe: "; cin >> b.luotNghe;
+        cout << "Nhap thong tin bai hat thu " << i + 1 << ":" << endl;
+        cout << "Ma bai hat: "; getline(cin, ds[i].maBH);
+        cout << "Ten bai hat: "; getline(cin, ds[i].tenBH);
+        cout << "Ca si: "; getline(cin, ds[i].caSi);
+        cout << "The loai: "; getline(cin, ds[i].theLoai);
+        cout << "Thoi luong (giay): "; cin >> ds[i].thoiLuong;
+        cout << "So luot nghe: "; cin >> ds[i].luotNghe;
         cin.ignore();
-        ds.push_back(b);
     }
 }
 
-void hienThiDS(const vector<BaiHat> &ds) {
-    cout << left << setw(10) << "Ma BH" << setw(20) << "Ten BH" << setw(20) << "Ca Si"
-         << setw(15) << "The Loai" << setw(12) << "Thoi Luong" << setw(10) << "Luot Nghe" << endl;
-    for (const auto &b : ds) {
-        cout << left << setw(10) << b.maBH << setw(20) << b.tenBH << setw(20) << b.caSi
-             << setw(15) << b.theLoai << setw(12) << b.thoiLuong << setw(10) << b.luotNghe << endl;
+void HienthiDanhSachBaiHat (BaiHat ds[], int n) {
+    cout << left << setw(10) << "Ma BH" 
+         << setw(30) << "Ten BH" 
+         << setw(20) << "Ca si" 
+         << setw(15) << "The loai" 
+         << setw(10) << "Thoi luong" 
+         << setw(10) << "Luot nghe" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << left << setw(10) << ds[i].maBH 
+             << setw(30) << ds[i].tenBH 
+             << setw(20) << ds[i].caSi 
+             << setw(15) << ds[i].theLoai 
+             << setw(10) << ds[i].thoiLuong 
+             << setw(10) << ds[i].luotNghe << endl;
     }
 }
 
-void ghiTep(const vector<BaiHat> &ds) {
-    ofstream f("baihat.dat", ios::binary);
-    for (const auto &b : ds) f.write((char*)&b, sizeof(BaiHat));
-    f.close();
-    cout << "Da ghi vao tep baihat.dat" << endl;
-}
-
-void docTep(vector<BaiHat> &ds) {
-    ifstream f("baihat.dat", ios::binary);
-    if (!f) { cout << "Khong mo duoc tep!" << endl; return; }
-    ds.clear();
-    BaiHat b;
-    while (f.read((char*)&b, sizeof(BaiHat))) ds.push_back(b);
-    f.close();
-    cout << "Da doc xong tu tep baihat.dat" << endl;
-}
-
-void tongThoiLuong(const vector<BaiHat> &ds) {
-    int sum = 0;
-    for (const auto &b : ds) sum += b.thoiLuong;
-    cout << "Tong thoi luong ca danh sach: " << sum << " giay." << endl;
-}
-
-void hienThiTheoTheLoai(const vector<BaiHat> &ds) {
-    char tl[30]; cin.ignore();
-    cout << "Nhap the loai can tim: "; cin.getline(tl, 30);
-    vector<BaiHat> res;
-    for (const auto &b : ds) if (strcmp(b.theLoai, tl) == 0) res.push_back(b);
-    hienThiDS(res);
-}
-
-void baiHatNgheNhieuNhat(const vector<BaiHat> &ds) {
-    if (ds.empty()) return;
-    int maxL = ds[0].luotNghe;
-    for (const auto &b : ds) if (b.luotNghe > maxL) maxL = b.luotNghe;
-    vector<BaiHat> res;
-    for (const auto &b : ds) if (b.luotNghe == maxL) res.push_back(b);
-    cout << "Bai hat co luot nghe nhieu nhat:" << endl;
-    hienThiDS(res);
-}
-
-void timTheoCaSi(const vector<BaiHat> &ds) {
-    char cs[50]; cin.ignore();
-    cout << "Nhap ten ca si: "; cin.getline(cs, 50);
-    vector<BaiHat> res;
-    for (const auto &b : ds) if (strstr(b.caSi, cs) != NULL) res.push_back(b);
-    hienThiDS(res);
-}
-
-void thoiLuongTrungBinh(const vector<BaiHat> &ds) {
-    if (ds.empty()) return;
-    double avg = 0;
-    for (const auto &b : ds) avg += b.thoiLuong;
-    avg /= ds.size();
-    cout << "Thoi luong trung binh: " << avg << " giay." << endl;
-    cout << "Cac bai hat dai hon muc trung binh:" << endl;
-    vector<BaiHat> res;
-    for (const auto &b : ds) if (b.thoiLuong > avg) res.push_back(b);
-    hienThiDS(res);
-}
-
-void tangLuotNghe(vector<BaiHat> &ds) {
-    char ma[20]; cin.ignore();
-    cout << "Nhap ma bai hat can tang luot nghe: "; cin.getline(ma, 20);
-    bool found = false;
-    for (auto &b : ds) {
-        if (strcmp(b.maBH, ma) == 0) {
-            b.luotNghe++;
-            found = true;
-            cout << "Da tang luot nghe cho bai hat " << ma << endl;
-            break;
-        }
+void ghiDanhSachBaiHatVaoTep (BaiHat ds[], int n, const string &tenTep) {
+    ofstream outFile(tenTep, ios::binary);
+    if (!outFile) {
+        cerr << "Khong the mo tep de ghi!" << endl;
+        return;
     }
-    if (!found) cout << "Khong tim thay ma bai hat!" << endl;
+    outFile.write(reinterpret_cast<char*>(&n), sizeof(n));
+    outFile.write(reinterpret_cast<char*>(ds), n * sizeof(BaiHat));
+    outFile.close();
 }
 
-int main() {
-    vector<BaiHat> ds;
+int main (){
+    int n;
+    BaiHat ds[100];
     int chon;
     do {
-        cout << "\n--- MENU QUAN LY BAI HAT ---" << endl;
-        cout << "1. Nhap danh sach b�i hat\n2. Hien thi danh sach\n3. Ghi tep baihat.dat\n4. Doc tep baihat.dat\n5. Tong thoi luong\n6. Tim theo the loai\n7. Bai hat nghe nhieu nhat\n8. Tim theo ca si\n9. Bai hat dai hon trung binh\n10. Tang luot nghe\n0. Thoat\nChon: ";
+        cout << endl;
+        cout << "1. Nhap danh sach cac bai hat" << endl;
+        cout << "2. Hien thi danh sach cac bai hat" << endl;
+        cout << "3. Ghi danh sach bai hat vao tep baihat.dat" << endl;
+        cout << "4. Doc danh sach bai hat tu tep baihat.dat" << endl;
+        cout << "5. Tinh tong thoi luong cua danh sach phat" << endl;
+        cout << "6. Hien thi cac bai hat thuoc mot the loai nhap" << endl;
+        cout << "7. Tim bai hat duoc nghe nhieu nhat" << endl;
+        cout << "8. Tim kiem bai hat theo ten ca si" << endl;
+        cout << "9. Tinh thoi luong trung binh cua mot bai hat" << endl;
+        cout << "10. Tang so luot nghe cua mot bai hat" << endl;
+        cout << "0. Thoat" << endl;
+        cout << "Nhap lua chon: ";
         cin >> chon;
+
         switch (chon) {
-            case 1: nhapDS(ds); break;
-            case 2: hienThiDS(ds); break;
-            case 3: ghiTep(ds); break;
-            case 4: docTep(ds); hienThiDS(ds); break;
-            case 5: tongThoiLuong(ds); break;
-            case 6: hienThiTheoTheLoai(ds); break;
-            case 7: baiHatNgheNhieuNhat(ds); break;
-            case 8: timTheoCaSi(ds); break;
-            case 9: thoiLuongTrungBinh(ds); break;
-            case 10: tangLuotNghe(ds); break;
+            case 1:
+                // Gọi hàm nhập danh sách bài hát
+                break;
+            case 2:
+                // Gọi hàm hiển thị danh sách bài hát
+                break;
+            case 3:
+                // Gọi hàm ghi danh sách bài hát vào tệp
+                break;
+            case 4:
+                // Gọi hàm đọc danh sách bài hát từ tệp
+                break;
+            case 5:
+                // Gọi hàm tính tổng thời lượng
+                break;
+            case 6:
+                // Gọi hàm hiển thị các bài hát theo thể loại
+                break;
+            case 7:
+                // Gọi hàm tìm bài hát được nghe nhiều nhất
+                break;
+            case 8:
+                // Gọi hàm tìm kiếm bài hát theo tên ca sĩ
+                break;
+            case 9:
+                // Gọi hàm tính thời lượng trung bình và hiển thị các bài hát lớn hơn mức trung bình
+                break;
+            case 10:
+                // Gọi hàm tăng số lượt nghe của một bài hát theo mã nhập từ bàn phím
+                break;
+            case 0:
+                cout << "Thoat chuong trinh." << endl;
+                break;
+            default:
+                cout << "Lua chon khong hop le. Vui long chon lai." << endl;
         }
     } while (chon != 0);
-    return 0;
 }
