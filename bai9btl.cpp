@@ -67,6 +67,136 @@ void ghiDanhSachBaiHatVaoTep (BaiHat ds[], int n, const string &tenTep) {
     outFile.close();
 }
 
+void 
+docDanhSachBaiHatTuTep (BaiHat ds[], int &n, const string &tenTep) {
+    ifstream inFile(tenTep, ios::binary);
+    if (!inFile) {
+        cerr << "Khong the mo tep de doc!" << endl;
+        return;
+    }
+    inFile.read(reinterpret_cast<char*>(&n), sizeof(n));
+    inFile.read(reinterpret_cast<char*>(ds), n * sizeof(BaiHat));
+    inFile.close();
+}
+
+void tinhTongThoiLuong (BaiHat ds[], int n) {
+    int tong = 0;
+    for (int i = 0; i < n; i++) {
+        tong += ds[i].thoiLuong;
+    }
+    cout << "Tong thoi luong cua danh sach phat: " << tong << " giay" << endl;
+}
+
+void hienThiBaiHatTheoTheLoai (BaiHat ds[], int n, const string &theLoai) {
+    cout << "Cac bai hat thuoc the loai " << theLoai << ":" << endl;
+    cout << left << setw(10) << "Ma BH" 
+         << setw(30) << "Ten BH" 
+         << setw(20) << "Ca si" 
+         << setw(15) << "The loai" 
+         << setw(10) << "Thoi luong" 
+         << setw(10) << "Luot nghe" << endl;
+    for (int i = 0; i < n; i++) {
+        if (ds[i].theLoai == theLoai) {
+            cout << left << setw(10) << ds[i].maBH 
+                 << setw(30) << ds[i].tenBH 
+                 << setw(20) << ds[i].caSi 
+                 << setw(15) << ds[i].theLoai 
+                 << setw(10) << ds[i].thoiLuong 
+                 << setw(10) << ds[i].luotNghe << endl;
+        }
+    }
+}
+
+void timBaiHatNgheNhieuNhat (BaiHat ds[], int n) {
+    if (n == 0) {
+        cout << "Danh sach bai hat rong!" << endl;
+        return;
+    }
+    int maxLuotNghe = ds[0].luotNghe;
+    int index = 0;
+    for (int i = 1; i < n; i++) {
+        if (ds[i].luotNghe > maxLuotNghe) {
+            maxLuotNghe = ds[i].luotNghe;
+            index = i;
+        }
+    }
+    cout << "Bai hat duoc nghe nhieu nhat:" << endl;
+    cout << left << setw(10) << "Ma BH" 
+         << setw(30) << "Ten BH" 
+         << setw(20) << "Ca si" 
+         << setw(15) << "The loai" 
+         << setw(10) << "Thoi luong" 
+         << setw(10) << "Luot nghe" << endl;
+    cout << left << setw(10) << ds[index].maBH 
+         << setw(30) << ds[index].tenBH 
+         << setw(20) << ds[index].caSi 
+         << setw(15) << ds[index].theLoai 
+         << setw(10) << ds[index].thoiLuong 
+         << setw(10) << ds[index].luotNghe << endl;
+}
+
+void timKiemBaiHatTheoTenCaSi (BaiHat ds[], int n, const string &tenCaSi) {
+    cout << "Cac bai hat cua ca si " << tenCaSi << ":" << endl;
+    cout << left << setw(10) << "Ma BH" 
+         << setw(30) << "Ten BH" 
+         << setw(20) << "Ca si" 
+         << setw(15) << "The loai" 
+         << setw(10) << "Thoi luong" 
+         << setw(10) << "Luot nghe" << endl;
+    for (int i = 0; i < n; i++) {
+        if (ds[i].caSi == tenCaSi) {
+            cout << left << setw(10) << ds[i].maBH 
+                 << setw(30) << ds[i].tenBH 
+                 << setw(20) << ds[i].caSi 
+                 << setw(15) << ds[i].theLoai 
+                 << setw(10) << ds[i].thoiLuong 
+                 << setw(10) << ds[i].luotNghe << endl;
+        }
+    }
+}
+
+
+void tinhThoiLuongTrungBinh (BaiHat ds[], int n) {
+    if (n == 0) {
+        cout << "Danh sach bai hat rong!" << endl;
+        return;
+    }
+    int tong = 0;
+    for (int i = 0; i < n; i++) {
+        tong += ds[i].thoiLuong;
+    }
+    double trungBinh = static_cast<double>(tong) / n;
+    cout << "Thoi luong trung binh cua mot bai hat: " << trungBinh << " giay" << endl;
+    cout << "Cac bai hat co thoi luong lon hon thoi luong trung binh:" << endl;
+    cout << left << setw(10) << "Ma BH" 
+         << setw(30) << "Ten BH" 
+         << setw(20) << "Ca si" 
+         << setw(15) << "The loai" 
+         << setw(10) << "Thoi luong" 
+         << setw(10) << "Luot nghe" << endl;
+    for (int i = 0; i < n; i++) {
+        if (ds[i].thoiLuong > trungBinh) {
+            cout << left << setw(10) << ds[i].maBH 
+                 << setw(30) << ds[i].tenBH 
+                 << setw(20) << ds[i].caSi 
+                 << setw(15) << ds[i].theLoai 
+                 << setw(10) << ds[i].thoiLuong 
+                 << setw(10) << ds[i].luotNghe << endl;
+        }
+    }
+}
+
+void tangSoLuotNghe (BaiHat ds[], int n, const string &maBH) {
+    for (int i = 0; i < n; i++) {
+        if (ds[i].maBH == maBH) {
+            ds[i].luotNghe++;
+            cout << "Da tang so luot nghe cua bai hat " << ds[i].tenBH << " len 1." << endl;
+            return;
+        }
+    }
+    cout << "Khong tim thay bai hat voi ma " << maBH << "." << endl;
+}
+
 int main (){
     int n;
     BaiHat ds[100];
@@ -89,34 +219,52 @@ int main (){
 
         switch (chon) {
             case 1:
-                // Gọi hàm nhập danh sách bài hát
+                nhapDanhSachBaiHat(ds, n);
                 break;
             case 2:
-                // Gọi hàm hiển thị danh sách bài hát
+                HienthiDanhSachBaiHat(ds, n);
                 break;
             case 3:
-                // Gọi hàm ghi danh sách bài hát vào tệp
+                ghiDanhSachBaiHatVaoTep(ds, n, "baihat.dat");
                 break;
             case 4:
-                // Gọi hàm đọc danh sách bài hát từ tệp
+                docDanhSachBaiHatTuTep(ds, n, "baihat.dat");
                 break;
             case 5:
-                // Gọi hàm tính tổng thời lượng
+                tinhTongThoiLuong(ds, n);
                 break;
             case 6:
-                // Gọi hàm hiển thị các bài hát theo thể loại
+                {
+                    string theLoai;
+                    cout << "Nhap the loai: ";
+                    cin.ignore();
+                    getline(cin, theLoai);
+                    hienThiBaiHatTheoTheLoai(ds, n, theLoai);
+                }
                 break;
             case 7:
-                // Gọi hàm tìm bài hát được nghe nhiều nhất
+                timBaiHatNgheNhieuNhat(ds, n);
                 break;
             case 8:
-                // Gọi hàm tìm kiếm bài hát theo tên ca sĩ
+                {
+                    string tenCaSi;
+                    cout << "Nhap ten ca si: ";
+                    cin.ignore();
+                    getline(cin, tenCaSi);
+                    timKiemBaiHatTheoTenCaSi(ds, n, tenCaSi);
+                }
                 break;
             case 9:
-                // Gọi hàm tính thời lượng trung bình và hiển thị các bài hát lớn hơn mức trung bình
+                tinhThoiLuongTrungBinh(ds, n);
                 break;
             case 10:
-                // Gọi hàm tăng số lượt nghe của một bài hát theo mã nhập từ bàn phím
+                {
+                    string maBH;
+                    cout << "Nhap ma bai hat: ";
+                    cin.ignore();
+                    getline(cin, maBH);
+                    tangSoLuotNghe(ds, n, maBH);
+                }
                 break;
             case 0:
                 cout << "Thoat chuong trinh." << endl;
