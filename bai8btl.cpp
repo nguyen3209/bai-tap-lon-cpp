@@ -53,24 +53,32 @@ void tongCot (int a[][10], int hang, int cot) {
 
 void hoanDoiHang (int a[][10], int hang, int cot, int i, int j) {
     for (int k = 0; k < cot; k++) {
-        swap(a[i][k], a[j][k]);
+        int temp = a[i][k];
+        a[i][k] = a[j][k];
+        a[j][k] = temp;
     }
-}   
+}
 
-void demSoNguyenTo (int a[][10], int hang, int cot) {
+void demSoNguyenTo(int a[][10], int hang, int cot) {
     int dem = 0;
     for (int i = 0; i < hang; i++) {
         for (int j = 0; j < cot; j++) {
-            if (a[i][j] > 1) {
-                bool isPrime = true;
-                for (int k = 2; k <= sqrt(a[i][j]); k++) {
-                    if (a[i][j] % k == 0) {
-                        isPrime = false;
-                        break;
+            int n = a[i][j];
+            if (n < 2) {
+                continue; 
+            } 
+            else {
+                int laNguyenTo = 1; 
+                for (int k = 2; k <= sqrt(n); k++) {
+                    if (n % k == 0) {
+                        dem++;
                     }
                 }
-                if (isPrime) {
+                
+                if (laNguyenTo == 1) {
                     dem++;
+                } else {
+                    // Không làm gì vì không phải số nguyên tố
                 }
             }
         }
