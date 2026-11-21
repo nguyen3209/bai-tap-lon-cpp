@@ -11,6 +11,7 @@ Viết chương trình chính áp dụng lần lượt các hàm trên.   */
 #include <bits/stdc++.h>
 using namespace std;
 
+//1. Nhập một ma trận số nguyên kích thước m * n (2 <= m, n <= 10)  
 void nhapMaTran (int a[][10], int &hang, int &cot) {
     cout << "nhap vao so hang hang: "; cin >> hang;
     cout << "nhap vao so cot cot: "; cin >> cot;
@@ -22,6 +23,7 @@ void nhapMaTran (int a[][10], int &hang, int &cot) {
     }
 }
 
+//2. Hiện ma trận kích thước m * n ra màn hình  
 void inMaTran (int a[][10], int hang, int cot) {
     for (int i = 0; i < hang; i++) {
         for (int j = 0; j < cot; j++) {
@@ -31,6 +33,7 @@ void inMaTran (int a[][10], int hang, int cot) {
     }
 }
 
+//3. Tính tổng các phần tử của từng hàng và in ra kết quả từng hàng    
 void tongHang (int a[][10], int hang, int cot) {
     for (int i = 0; i < hang; i++) {
         int tong = 0;
@@ -41,6 +44,7 @@ void tongHang (int a[][10], int hang, int cot) {
     }
 }
 
+//4. Tính tổng các phần tử của từng cột và in ra kết quả từng cột   
 void tongCot (int a[][10], int hang, int cot) {
     for (int j = 0; j < cot; j++) {
         int tong = 0;
@@ -51,6 +55,7 @@ void tongCot (int a[][10], int hang, int cot) {
     }
 }
 
+//5. Hoán đổi hai hàng i và j của ma trận    
 void hoanDoiHang (int a[][10], int hang, int cot) {
     int i, j;
     cout << "Nhap vao hai hang can hoan doi: "; cin >> i >> j;
@@ -62,6 +67,7 @@ void hoanDoiHang (int a[][10], int hang, int cot) {
     }
 }
 
+//6. Đếm số phần tử là số nguyên tố có trong ma trận  
 void demSoNguyenTo(int a[][10], int hang, int cot) {
     int dem = 0;
     for (int i = 0; i < hang; i++) {
@@ -81,7 +87,7 @@ void demSoNguyenTo(int a[][10], int hang, int cot) {
     }
     cout << "So phan tu la so nguyen to trong ma tran la: " << dem << endl;
 }
-
+//7. Xoá một hàng và một cột cho trước khỏi ma trận rồi in ma trận kết quả   
 void xoaVaInMaTran(int a[][10], int &soHang, int &soCot) {
     int hangCanXoa, cotCanXoa;
     cout << "Nhap chi so hang can xoa (0 den " << soHang - 1 << "): "; cin >> hangCanXoa;
@@ -107,26 +113,17 @@ void xoaVaInMaTran(int a[][10], int &soHang, int &soCot) {
     }
 }
 
-void sapXepHang (int a[][10], int hang, int cot) {
-    vector<pair<int, int>> tongHangVec;
+//8. Sắp xếp các hàng của ma trận theo thứ tự tăng dần của tổng các phần tử trên hàng 
+void sapXepHang(int a[][10], int hang, int cot) {
     for (int i = 0; i < hang; i++) {
-        int tong = 0;
-        for (int j = 0; j < cot; j++) {
-            tong += a[i][j];
-        }
-        tongHangVec.push_back({tong, i});
-    }
-    sort(tongHangVec.begin(), tongHangVec.end());
-    int b[10][10];
-    for (int i = 0; i < hang; i++) {
-        int index = tongHangVec[i].second;
-        for (int j = 0; j < cot; j++) {
-            b[i][j] = a[index][j];
-        }
-    }
-    for (int i = 0; i < hang; i++) {
-        for (int j = 0; j < cot; j++) {
-            a[i][j] = b[i][j];
+        for (int j = 0; j < cot - 1; j++) {
+            for (int k = j + 1; k < cot; k++) {
+                if (a[i][j] > a[i][k]) {
+                    int temp = a[i][j];
+                    a[i][j] = a[i][k];
+                    a[i][k] = temp;
+                }
+            }
         }
     }
 }
@@ -139,6 +136,6 @@ int main () {
     tongCot(a, hang, cot);
     hoanDoiHang(a, hang, cot);
     demSoNguyenTo(a, hang, cot);
-    xoaHangCot(a, hang, cot);
+    xoaVaInMaTran(a, hang, cot);
     sapXepHang(a, hang, cot);
 }
