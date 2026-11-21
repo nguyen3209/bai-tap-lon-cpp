@@ -51,7 +51,10 @@ void tongCot (int a[][10], int hang, int cot) {
     }
 }
 
-void hoanDoiHang (int a[][10], int hang, int cot, int i, int j) {
+void hoanDoiHang (int a[][10], int hang, int cot) {
+    int i, j;
+    cout << "Nhap vao hai hang can hoan doi: "; cin >> i >> j;
+    cout << "Hoan doi hang " << i << " va hang " << j << endl;
     for (int k = 0; k < cot; k++) {
         int temp = a[i][k];
         a[i][k] = a[j][k];
@@ -65,20 +68,13 @@ void demSoNguyenTo(int a[][10], int hang, int cot) {
         for (int j = 0; j < cot; j++) {
             int n = a[i][j];
             if (n < 2) {
-                continue; 
-            } 
+                continue;
+            }
             else {
-                int laNguyenTo = 1; 
                 for (int k = 2; k <= sqrt(n); k++) {
                     if (n % k == 0) {
                         dem++;
                     }
-                }
-                
-                if (laNguyenTo == 1) {
-                    dem++;
-                } else {
-                    // Không làm gì vì không phải số nguyên tố
                 }
             }
         }
@@ -86,19 +82,29 @@ void demSoNguyenTo(int a[][10], int hang, int cot) {
     cout << "So phan tu la so nguyen to trong ma tran la: " << dem << endl;
 }
 
-void xoaHangCot (int a[][10], int &hang, int &cot, int x, int y) {
-    for (int i = x; i < hang - 1; i++) {
-        for (int j = 0; j < cot; j++) {
+void xoaVaInMaTran(int a[][10], int &soHang, int &soCot) {
+    int hangCanXoa, cotCanXoa;
+    cout << "Nhap chi so hang can xoa (0 den " << soHang - 1 << "): "; cin >> hangCanXoa;
+    cout << "Nhap chi so cot can xoa (0 den " << soCot - 1 << "): ";  cin >> cotCanXoa;
+    for (int i = hangCanXoa; i < soHang - 1; i++) {
+        for (int j = 0; j < soCot; j++) {
             a[i][j] = a[i + 1][j];
         }
     }
-    hang--;
-    for (int j = y; j < cot - 1; j++) {
-        for (int i = 0; i < hang; i++) {
+    soHang--;
+    for (int i = 0; i < soHang; i++) {
+        for (int j = cotCanXoa; j < soCot - 1; j++) {
             a[i][j] = a[i][j + 1];
         }
     }
-    cot--;
+    soCot--;
+    cout << "\nMa tran sau khi xoa hang " << hangCanXoa << " va cot " << cotCanXoa << ":\n";
+    for (int i = 0; i < soHang; i++) {
+        for (int j = 0; j < soCot; j++) {
+            cout << a[i][j] << "\t";
+        }
+        cout << "\n";
+    }
 }
 
 void sapXepHang (int a[][10], int hang, int cot) {
@@ -131,8 +137,8 @@ int main () {
     inMaTran(a, hang, cot);
     tongHang(a, hang, cot);
     tongCot(a, hang, cot);
-    hoanDoiHang(a, hang, cot, 0, 1);
+    hoanDoiHang(a, hang, cot);
     demSoNguyenTo(a, hang, cot);
-    xoaHangCot(a, hang, cot, 0, 0);
+    xoaHangCot(a, hang, cot);
     sapXepHang(a, hang, cot);
 }

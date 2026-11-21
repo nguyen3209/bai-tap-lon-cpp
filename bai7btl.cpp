@@ -1,7 +1,5 @@
 #include <bits/stdc++.h>
-
 using namespace std;
-using ll = long long;
 
 // 1.nhap vao 1 mang cac so nguyen gom n phan tu (0 <= n <= 50)
 void nhapmang(int a[], int &n) {
@@ -115,7 +113,7 @@ void daylientiep (int a[], int n){
     }
     else {
         for (int i = 0; i < n; i++) {
-        ll sum = 0;
+        long long sum = 0;
         for (int j = i; j < n; j++) {
             sum += a[j];
             if (sum % k == 0) {
